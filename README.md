@@ -16,7 +16,7 @@ youtube-short-clipper/
 ├── LICENSE
 ├── .gitignore
 ├── .env.example
-├── AGENT.md
+├── AGENTS.md
 └── skills/
     └── youtube-short-clipper/
         ├── SKILL.md
@@ -36,19 +36,19 @@ youtube-short-clipper/
 ```text
 Install the youtube-short-clipper skill from https://github.com/vikashvr1024/youtube-short-clipper into this project:
 1. Shallow-clone https://github.com/vikashvr1024/youtube-short-clipper into a temp folder.
-2. Copy skills/youtube-short-clipper/ into .agents/skills/youtube-short-clipper/.
-3. Copy AGENT.md to the project root (without overwriting an existing AGENTS.md) and .env.example to .env if missing.
+2. Copy skills/youtube-short-clipper/ into your agent's skill folder (e.g. .agents/skills/youtube-short-clipper/, .claude/skills/youtube-short-clipper/, or ./youtube-short-clipper/ if your agent has no skills folder).
+3. Copy AGENTS.md to the project root (if AGENTS.md already exists, merge its clipping section instead of overwriting; also reference it in CLAUDE.md / your agent's instruction file if needed) and copy .env.example to .env if missing.
 4. Remove the temp clone folder.
 5. Check that Python 3.10+, yt-dlp, ffmpeg, and ffprobe are available (install yt-dlp with `pip install yt-dlp` if missing; report if ffmpeg/ffprobe are missing).
-6. Verify with `python .agents/skills/youtube-short-clipper/scripts/clip_short.py --help`.
+6. Verify by running `python <installed-skill-dir>/scripts/clip_short.py --help`.
 ```
 
 ### Option 2: Manual Copy
-Copy `skills/youtube-short-clipper/` into your project's `.agents/skills/` folder:
+Copy `skills/youtube-short-clipper/` into your agent's skills folder (e.g. `.agents/skills/` or `.claude/skills/`):
 ```powershell
 Copy-Item -Recurse "skills\youtube-short-clipper" ".agents\skills\youtube-short-clipper"
 ```
-Optionally copy `AGENT.md` into your clips project root and `.env.example` to `.env`.
+Optionally copy `AGENTS.md` into your clips project root and `.env.example` to `.env`.
 
 ## Direct CLI Usage
 ```powershell
