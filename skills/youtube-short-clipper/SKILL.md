@@ -71,6 +71,8 @@ Output folder `youtube-clips/<video-id>/`:
 - `notes.md` — timestamps, score, post copy, runner-ups
 
 ## Rules
+- **Low tokens, minimal commands:** Run only `info` and `cut`; read only `transcript.txt` and `check_frame.jpg`. Skip exploratory shell commands, redundant `ffprobe`/`yt-dlp` calls, and verbose progress updates.
+- **Terse output:** Reply only with final file path, duration/resolution/timestamps, title/hashtags, and any error.
 - Never overwrite another video's folder — always isolate under `youtube-clips/<video-id>/`.
 - Always run `ffmpeg` with `cwd=out_dir` for `ass=`/`subtitles=` filters on Windows (drive-letter `:` breaks `libass`; `clip_short.py` handles this).
 - Never claim completion without `ffprobe` verification and inspecting `check_frame.jpg`.

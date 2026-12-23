@@ -20,3 +20,7 @@ When given a YouTube URL, turn it into **one best 30-to-60-second vertical clip 
    - Add `--blur` for **16:9 two-shots, wide action, slides, or screen UI** (default center crop is for solo centered talking-heads).
    - Add `--redownload` only to force a fresh download (replaces `source.mp4` + `source.json` safely).
 4. **QA & finish:** Inspect `<video-id>/check_frame.jpg` once (subject centered, bottom caption not cut off), write `<video-id>/notes.md` with timestamps, score, hook, title, hashtags, and 2 runner-ups.
+
+## Efficiency Rules
+- **Low tokens, minimal commands:** Stick to the 2 script commands (`info`, `cut`) and read only `transcript.txt` + `check_frame.jpg`. Do not run exploratory shell commands, extra `ffprobe`/`yt-dlp` checks, or re-read files unnecessarily.
+- **Terse output:** No play-by-play narration or long summaries. Reply with only the final file path, key stats (duration, resolution, timestamps), title/hashtags, and any error.
