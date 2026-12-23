@@ -71,6 +71,7 @@ Output folder `youtube-clips/<video-id>/`:
 - `notes.md` — timestamps, score, post copy, runner-ups
 
 ## Rules
+- **Wait for `cut` to finish:** `cut` takes **2–4 min** (download + encode + `ffprobe`). Wait for process exit — never check `source.mp4`/`clip_clean.mp4`/`final_short.mp4` mid-run (`moov atom not found` or partial duration is normal while still writing) and never kill or re-run with altered timestamps unless it exits non-zero.
 - **Low tokens, minimal commands:** Run only `info` and `cut`; read only `transcript.txt` and `check_frame.jpg`. Skip exploratory shell commands, redundant `ffprobe`/`yt-dlp` calls, and verbose progress updates.
 - **Terse output:** Reply only with final file path, duration/resolution/timestamps, title/hashtags, and any error.
 - Never overwrite another video's folder — always isolate under `youtube-clips/<video-id>/`.

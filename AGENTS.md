@@ -22,5 +22,6 @@ When given a YouTube URL, turn it into **one best 30-to-60-second vertical clip 
 4. **QA & finish:** Inspect `<video-id>/check_frame.jpg` once (subject centered, bottom caption not cut off), write `<video-id>/notes.md` with timestamps, score, hook, title, hashtags, and 2 runner-ups.
 
 ## Efficiency Rules
+- **Wait for `cut` to finish:** `cut` takes **2–4 min** (section download + two H.264 encodes + `ffprobe`). Wait for the process to exit with code 0 — never inspect `source.mp4`/`clip_clean.mp4`/`final_short.mp4` mid-run (`moov atom not found` or shorter duration is normal while encoding) and never kill or re-run with altered timestamps.
 - **Low tokens, minimal commands:** Stick to the 2 script commands (`info`, `cut`) and read only `transcript.txt` + `check_frame.jpg`. Do not run exploratory shell commands, extra `ffprobe`/`yt-dlp` checks, or re-read files unnecessarily.
 - **Terse output:** No play-by-play narration or long summaries. Reply with only the final file path, key stats (duration, resolution, timestamps), title/hashtags, and any error.
