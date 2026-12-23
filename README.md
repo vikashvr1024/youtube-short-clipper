@@ -31,6 +31,19 @@ youtube-short-clipper/
 - **FFmpeg & FFprobe:** on `PATH`, via `FFMPEG_PATH` / `FFPROBE_PATH` in `.env`, inside `./bin/`, or at `C:\ffmpeg\bin\` (Windows).
 
 ## Install as an Agent Skill
+
+### Option 1: One-Prompt Setup (Paste into any AI Agent)
+```text
+Install the youtube-short-clipper skill from https://github.com/vikashvr1024/youtube-short-clipper into this project:
+1. Shallow-clone https://github.com/vikashvr1024/youtube-short-clipper into a temp folder.
+2. Copy skills/youtube-short-clipper/ into .agents/skills/youtube-short-clipper/.
+3. Copy AGENT.md to the project root (without overwriting an existing AGENTS.md) and .env.example to .env if missing.
+4. Remove the temp clone folder.
+5. Check that Python 3.10+, yt-dlp, ffmpeg, and ffprobe are available (install yt-dlp with `pip install yt-dlp` if missing; report if ffmpeg/ffprobe are missing).
+6. Verify with `python .agents/skills/youtube-short-clipper/scripts/clip_short.py --help`.
+```
+
+### Option 2: Manual Copy
 Copy `skills/youtube-short-clipper/` into your project's `.agents/skills/` folder:
 ```powershell
 Copy-Item -Recurse "skills\youtube-short-clipper" ".agents\skills\youtube-short-clipper"
