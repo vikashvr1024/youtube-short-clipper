@@ -50,7 +50,8 @@ Options:
 - `--redownload` — forces a fresh section download (deletes old `source.mp4` + `source.json` and passes `--force-overwrites`). Caption-only re-cuts on the same range safely reuse `source.mp4` via `source.json`.
 - `--srt <path>` — use a custom SRT (relative timestamps starting at `0.0s`) instead of slicing `subs.en.srt`.
 
-What `cut` does automatically:
+What `cut` does automatically (do NOT redo captions or FFmpeg manually):
+- Prints `[1/4]`–`[4/4]` progress lines while running.
 - Downloads only `[max(0, start-3), end+5]` at up to **4K (`height<=2160`)** for sharp native crops.
 - Renders `clip_clean.mp4` and **single-pass** `final_short.mp4` (no double H.264 generation loss) with `flags=lanczos`, subtle `unsharp`, `-preset medium -crf 17`, `yuv420p`, `30 FPS`, `aac 192k`, `48 kHz`, `loudnorm=I=-14:TP=-1.5:LRA=11`.
 - Builds wrapped `clip.srt` + `1080x1920` `clip.ass` with **bottom-center safe captions**:

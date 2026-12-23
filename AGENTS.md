@@ -17,6 +17,7 @@ When given a YouTube URL, turn it into **one best 30-to-60-second vertical clip 
    - Skip sponsor reads, greetings, and outro plugs. Tighten to clean phrase boundaries (`-0.15s` / `+0.25s`).
 3. **Cut, caption, verify (single pass):**
    `python .agents/skills/youtube-short-clipper/scripts/clip_short.py cut "<URL>" <video-id> <start> <end>`
+   - Automatically builds `clip.srt`, `clip.ass`, `clip_clean.mp4`, **burned-in `final_short.mp4`**, `check_frame.jpg`, and runs `ffprobe`. Never create `clip.srt`/`clip.ass` or burn captions manually.
    - Add `--blur` for **16:9 two-shots, wide action, slides, or screen UI** (default center crop is for solo centered talking-heads).
    - Add `--redownload` only to force a fresh download (replaces `source.mp4` + `source.json` safely).
 4. **QA & finish:** Inspect `<video-id>/check_frame.jpg` once (subject centered, bottom caption not cut off), write `<video-id>/notes.md` with timestamps, score, hook, title, hashtags, and 2 runner-ups.

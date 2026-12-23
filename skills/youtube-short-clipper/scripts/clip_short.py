@@ -468,6 +468,7 @@ def cmd_cut(args: argparse.Namespace) -> None:
             need_dl = True
 
     if need_dl:
+        print(f"[1/4] Downloading section [{dl_start:.2f}s-{dl_end:.2f}s] (may take 1-2 min)...", flush=True)
         if src.exists():
             src.unlink()
         if sidecar.exists():
@@ -520,6 +521,7 @@ def cmd_cut(args: argparse.Namespace) -> None:
         vf = "scale=-2:1920:flags=lanczos,crop=1080:1920,unsharp=3:3:0.35:3:3:0.0,fps=30"
 
     clean = out_dir / "clip_clean.mp4"
+    print(f"[2/4] Encoding clip_clean.mp4 ({dur:.2f}s)...", flush=True)
     run(
         [
             FFMPEG, "-y",
@@ -534,6 +536,7 @@ def cmd_cut(args: argparse.Namespace) -> None:
     )
 
     clip_srt = out_dir / "clip.srt"
+    print("[3/4] Building clip.srt and clip.ass captions...", flush=True)
     if args.srt:
         srt_path = Path(args.srt)
         if not srt_path.is_absolute():
@@ -554,6 +557,7 @@ def cmd_cut(args: argparse.Namespace) -> None:
     clip_ass = out_dir / "clip.ass"
     clip_ass.write_text(build_ass(cards), encoding="utf-8")
     final_mp4 = out_dir / "final_short.mp4"
+    print("[4/4] Burning captions into final_short.mp4 and verifying...", flush=True)
     run(
         [
             FFMPEG, "-y",
@@ -594,9 +598,9 @@ def cmd_cut(args: argparse.Namespace) -> None:
     assert a and a.get("codec_name") == "aac", f"Bad audio: {probe_raw}"
     assert 30.0 <= final_dur <= 60.5, f"Duration out of range: {final_dur}s"
 
-    print(f"VERIFIED: {final_mp4}")
-    print(f"  duration={final_dur:.2f}s size={info['format']['size']}B cues={len(cards)} mode={'blur' if args.blur else 'crop'}")
-    print(f"  check_frame={out_dir / 'check_frame.jpg'}")
+    print(f"VERIFIED: {final_mp4}", flush=True)
+    print(f"  duration={final_dur:.2f}s size={info['format']['size']}B cues={len(cards)} mode={'blur' if args.blur else 'crop'}", flush=True)
+    print(f"  check_frame={out_dir / 'check_frame.jpg'}", flush=True)
 
 
 def main() -> None:
